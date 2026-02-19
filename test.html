@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ChatbotSDK Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    h1 {
+      color: #333;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px 0;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <h1>Host Page — SDK Isolation Test</h1>
+  <p>The widget must not affect this page styles or DOM in any way.</p>
+  <button onclick="ChatbotSDK.clearSession()">Clear Session (Test API)</button>
+
+  <script src="dist/chatbot-sdk.js?cid=test-client-id"></script>
+  <script>
+    ChatbotSDK.init({
+      agentName: "Winston Expert",
+      agentAvatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Winston",
+      accentColor: "#A8884A",
+      placeholder: "You can talk to me in any language",
+      apiEndpoint: "https://httpbin.org/post",
+      authEndpoint: "https://httpbin.org/post",
+      position: "bottom-right",
+      welcomeMessage: "Hello! How can I help you today?"
+    })
+  </script>
+</body>
+</html>
+
